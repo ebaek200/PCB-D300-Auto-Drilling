@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCB-D300 Parts Photo Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--card:#1c2128;--card-h:#242a33;--border:#30363d;
+  --t1:#c9d1d9;--t2:#8b949e;--th:#e6edf3;
+  --green:#7ee787;--orange:#f0883e;--purple:#bc8cff;--cyan:#79c0ff;--blue:#58a6ff;
+  --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);line-height:1.6;font-size:15px;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
+h1{color:var(--th);font-size:1.8rem;text-align:center;margin-bottom:6px}
+h1 span{color:var(--green)}
+.sub{text-align:center;color:var(--t2);font-size:0.9rem;margin-bottom:32px}
+.cat{margin:32px 0 12px;padding:14px 20px;background:var(--card);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;gap:12px}
+.cat-badge{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:800;flex-shrink:0}
+.cat-name{font-size:1rem;font-weight:700;color:var(--th);flex:1}
+.cat-cnt{font-size:0.8rem;color:var(--t2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:all 0.2s;text-decoration:none;color:inherit}
+.card:hover{background:var(--card-h);border-color:#484f58;transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.3);text-decoration:none}
+.card-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;flex-shrink:0}
+.card-info{flex:1;min-width:0}
+.card-name{font-size:0.9rem;font-weight:700;color:var(--th);line-height:1.4;margin-bottom:3px}
+.card-spec{font-size:0.78rem;color:var(--t2);line-height:1.4;margin-bottom:4px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-qty{font-size:0.72rem;font-weight:600;padding:2px 8px;border-radius:10px;background:rgba(126,231,135,0.1);color:var(--green);border:1px solid rgba(126,231,135,0.2)}
+.card-search{font-size:0.7rem;color:var(--blue);opacity:0.6}
+.card:hover .card-search{opacity:1}
+.footer{text-align:center;color:var(--t2);font-size:0.8rem;margin-top:40px;padding-top:20px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>PCB-D300 <span>Parts Catalog</span></h1>
+<p class="sub">각 부품을 클릭하면 구글 이미지 검색이 열립니다 — 34개 부품, 4개 카테고리</p>
+
+<div id="app"></div>
+
+<div class="footer">&copy; 2026 SY-BAEK Engineering &mdash; PCB-D300 Auto-Drilling System</div>
+</div>
+
+<script>
+const C=[
+{id:'A',name:'기구부 (프레임 + 리니어)',color:'#7ee787',items:[
+{n:1,name:'2040 V-slot 프로파일 500mm',spec:'X축 베이스',qty:'2',q:'2040 V-slot aluminum extrusion profile 500mm'},
+{n:2,name:'2040 V-slot 프로파일 400mm',spec:'Y축',qty:'2',q:'2040 V-slot aluminum extrusion profile 400mm'},
+{n:3,name:'2040 V-slot 프로파일 200mm',spec:'Z축',qty:'1',q:'2040 V-slot aluminum profile 200mm'},
+{n:4,name:'MGN12H 리니어레일 300mm',spec:'X축, 블록 포함',qty:'2',q:'MGN12H linear rail guide 300mm with block'},
+{n:5,name:'MGN12H 리니어레일 200mm',spec:'Y축, 블록 포함',qty:'2',q:'MGN12H linear rail 200mm carriage block'},
+{n:6,name:'MGN9H 리니어레일 100mm',spec:'Z축, 경량',qty:'1',q:'MGN9H miniature linear rail 100mm'},
+{n:7,name:'T8 리드스크류 300mm',spec:'2mm 피치, X축',qty:'1',q:'T8 lead screw 300mm 2mm pitch anti backlash nut'},
+{n:8,name:'T8 리드스크류 200mm',spec:'2mm 피치, Y축',qty:'1',q:'T8 lead screw 200mm 2mm pitch'},
+{n:9,name:'T8 리드스크류 80mm',spec:'1mm 피치, Z축 미세제어',qty:'1',q:'T8 lead screw 1mm pitch fine'},
+{n:10,name:'알루미늄 베이스',spec:'300×400×10mm 머신 베드',qty:'1',q:'aluminum plate 300x400x10mm machined base'},
+{n:11,name:'갠트리/캐리지 플레이트',spec:'6~8mm 알루미늄 3매',qty:'3',q:'CNC gantry plate aluminum 6mm carriage plate'},
+{n:12,name:'커플링 5×8 + 볼트류',spec:'모터-스크류 연결',qty:'lot',q:'flexible coupling 5x8mm motor coupler'}
+]},
+{id:'B',name:'전자부 (모터 + 컨트롤러 + 전원)',color:'#f0883e',items:[
+{n:13,name:'NEMA17 스테퍼 0.4Nm',spec:'XY축, 42mm',qty:'2',q:'NEMA17 stepper motor 0.4Nm 42mm'},
+{n:14,name:'NEMA17 스테퍼 0.2Nm',spec:'Z축, 경량 고속',qty:'1',q:'NEMA17 stepper motor 0.2Nm short body'},
+{n:15,name:'PCB 스핀들 200W ER11',spec:'10,000~30,000 RPM 브러시리스',qty:'1',q:'PCB drilling spindle motor 200W ER11 brushless 30000rpm'},
+{n:16,name:'스핀들 속도 컨트롤러',spec:'PWM 제어 RPM 조절',qty:'1',q:'brushless spindle speed controller PWM CNC'},
+{n:17,name:'GRBL CNC 보드 (MKS DLC32)',spec:'3축 ESP32 기반',qty:'1',q:'MKS DLC32 GRBL CNC controller board ESP32'},
+{n:18,name:'TMC2209 드라이버',spec:'저소음 1/256 마이크로스텝',qty:'3',q:'TMC2209 stepper driver silent'},
+{n:19,name:'24V 10A PSU',spec:'메인 전원, 스위칭',qty:'1',q:'24V 10A switching power supply meanwell'},
+{n:20,name:'리미트 스위치',spec:'마이크로 스위치 XYZ 양단',qty:'6',q:'micro limit switch CNC 3 axis endstop'},
+{n:21,name:'비상정지 + 배선',spec:'E-Stop 버튼 + 배선',qty:'lot',q:'emergency stop button CNC wiring kit'}
+]},
+{id:'C',name:'워크홀딩 + 정렬',color:'#bc8cff',items:[
+{n:22,name:'희생판 MDF',spec:'200×300mm 5매',qty:'5',q:'MDF sacrificial board CNC spoilboard'},
+{n:23,name:'PCB 클램프 바',spec:'알루미늄 L형 고정용',qty:'1 set',q:'PCB clamp bar aluminum L-bracket CNC'},
+{n:24,name:'정밀 다웰핀 1.0mm',spec:'PCB 위치결정 반복 정밀도',qty:'lot',q:'precision dowel pin 1mm PCB alignment'},
+{n:25,name:'프레셔 풋 (스프링식)',spec:'2~4N PCB 들림/버 방지',qty:'1',q:'PCB drilling pressure foot spring CNC'},
+{n:26,name:'USB 현미경 카메라',spec:'5MP 정렬 확인용',qty:'1',q:'USB digital microscope 5MP PCB inspection'}
+]},
+{id:'D',name:'드릴 비트 + 콜렛',color:'#79c0ff',items:[
+{n:27,name:'∅0.6mm 카바이드 드릴',spec:'비아 홀, 30,000 RPM',qty:'10',q:'0.6mm carbide PCB drill bit micro via'},
+{n:28,name:'∅0.8mm 카바이드 드릴',spec:'IC 핀, 29,842 RPM',qty:'10',q:'0.8mm carbide micro drill bit PCB'},
+{n:29,name:'∅1.0mm 카바이드 드릴',spec:'표준 부품, 23,873 RPM',qty:'10',q:'1.0mm carbide drill bit PCB through hole'},
+{n:30,name:'∅1.2mm 카바이드 드릴',spec:'헤더 핀, 19,894 RPM',qty:'5',q:'1.2mm carbide PCB drill bit'},
+{n:31,name:'∅1.5mm 카바이드 드릴',spec:'대형 부품, 15,915 RPM',qty:'5',q:'1.5mm carbide drill bit PCB'},
+{n:32,name:'∅2.0mm 카바이드 드릴',spec:'마운트 홀, 11,937 RPM',qty:'5',q:'2.0mm carbide drill bit PCB mounting hole'},
+{n:33,name:'∅3.175mm (1/8") 카바이드 드릴',spec:'보드 고정홀, 7,519 RPM',qty:'3',q:'3.175mm 1/8 inch carbide drill bit PCB'},
+{n:34,name:'ER11 콜렛 세트',spec:'스핀들 장착용',qty:'1',q:'ER11 spring collet set CNC spindle'}
+]}
+];
+
+let h='';
+C.forEach(cat=>{
+  h+=`<div class="cat"><div class="cat-badge" style="background:${cat.color}20;color:${cat.color}">${cat.id}</div><div class="cat-name" style="color:${cat.color}">${cat.name}</div><span class="cat-cnt">${cat.items.length}개</span></div><div class="grid">`;
+  cat.items.forEach(p=>{
+    const url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.q);
+    h+=`<a class="card" href="${url}" target="_blank" rel="noopener"><div class="card-num" style="background:${cat.color}18;color:${cat.color}">${p.n}</div><div class="card-info"><div class="card-name">${p.name}</div><div class="card-spec">${p.spec}</div><div class="card-bottom"><span class="card-qty">x ${p.qty}</span><span class="card-search">Click → 이미지 검색</span></div></div></a>`;
+  });
+  h+='</div>';
+});
+document.getElementById('app').innerHTML=h;
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCB-D300 Parts List — SY-BAEK Engineering</title>
+<meta name="description" content="PCB-D300 Auto-Drilling System — 전체 부품 목록 (BOM). 4개 카테고리, 25+ 부품.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-green-dim: #238636;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-cyan: #79c0ff;
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: 0.25s ease;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+a { color: var(--accent-green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; transition: color 0.2s; text-decoration: none; }
+.back-link:hover { color: var(--accent-green); text-decoration: none; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.cat-header { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 28px; margin: 40px 0 0; display: flex; align-items: center; justify-content: space-between; }
+.cat-header h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 12px; }
+.cat-header .cat-id { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; background: rgba(126,231,135,0.15); color: var(--accent-green); }
+.cat-sub { font-size: 0.95rem; font-weight: 700; color: var(--accent-green); }
+.bom-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bom-table th { background: var(--bg-tertiary); color: var(--accent-green); font-weight: 600; padding: 10px 16px; text-align: left; border: 1px solid var(--border); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.bom-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: middle; }
+.bom-table tr:hover td { background: var(--bg-card-hover); }
+.bom-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.bom-table .center { text-align: center; }
+.bom-table .spec { color: var(--text-secondary); font-size: 0.85rem; }
+.bom-table .item-name { font-weight: 600; color: var(--text-heading); }
+.total-bar { background: linear-gradient(135deg, rgba(126,231,135,0.08) 0%, rgba(45,212,191,0.08) 100%); border: 1px solid rgba(126,231,135,0.3); border-radius: var(--radius-md); padding: 32px 40px; margin: 40px 0; display: flex; align-items: center; justify-content: space-between; }
+.total-bar h3 { font-size: 1.2rem; color: var(--accent-green); }
+.total-bar .total-num { font-size: 2rem; font-weight: 900; color: var(--accent-green); }
+.total-bar .total-usd { font-size: 0.9rem; color: var(--text-secondary); margin-top: 2px; }
+.footer { padding: 60px 24px 40px; text-align: center; color: var(--text-secondary); font-size: 0.85rem; }
+.footer a { color: var(--accent-green); }
+@media (max-width: 768px) {
+  .bom-table { font-size: 12px; }
+  .bom-table th, .bom-table td { padding: 8px 10px; }
+  .cat-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+  .total-bar { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="container" style="padding-top:60px; padding-bottom:20px;">
+  <a href="/pcb-drill.html" class="back-link">&larr; PCB-D300 설계서</a>
+  <div style="margin:20px 0;">
+    <span class="badge badge-green">BILL OF MATERIALS</span>
+    <span class="badge badge-orange">25+ PARTS</span>
+  </div>
+  <h1 style="font-size:2.4rem; margin-bottom:8px;">PCB-D300 <span style="color:var(--accent-green);">Parts List</span></h1>
+  <p style="color:var(--text-secondary); font-size:1.05rem; margin-bottom:8px;">Auto-Drilling System &mdash; 전체 부품 목록</p>
+  <p style="color:var(--text-secondary); font-size:0.9rem;">4개 카테고리 &middot; 25+ 개별 부품 &middot; 상세 사양 포함</p>
+</div>
+
+<!-- PRICE LOCK GATE -->
+<div class="container">
+  <div id="lock-gate" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:48px 40px; text-align:center; margin:32px 0;">
+    <div style="font-size:3rem; margin-bottom:16px; opacity:0.6;">&#128274;</div>
+    <h3 style="margin-bottom:8px; color:var(--text-heading);">Restricted Section</h3>
+    <p style="color:var(--text-secondary); margin-bottom:24px; font-size:0.95rem;">가격 정보는 비공개입니다.</p>
+    <div style="display:inline-flex; gap:8px; align-items:center;">
+      <input type="password" id="lock-pw" placeholder="Password" style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; color:var(--text-primary); font-size:14px; width:180px; outline:none; font-family:var(--font-main);" onfocus="this.style.borderColor='var(--accent-green)'" onblur="this.style.borderColor='var(--border)'">
+      <button onclick="unlock()" style="background:var(--accent-green-dim); color:#fff; border:none; border-radius:var(--radius-sm); padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; font-family:var(--font-main);">Unlock</button>
+    </div>
+    <p id="lock-err" style="color:var(--accent-red); margin-top:12px; font-size:0.85rem; display:none;">Incorrect password.</p>
+  </div>
+</div>
+
+<div class="container" data-locked style="display:none">
+
+<!-- ═══════════════════════════════════════════
+     A. 기구부
+     ═══════════════════════════════════════════ -->
+<div class="cat-header">
+  <h3><span class="cat-id">A</span> 기구부 (프레임 + 리니어)</h3>
+  <span class="cat-sub">&#8361;213,000</span>
+</div>
+<table class="bom-table">
+  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">가격 (&#8361;)</th></tr></thead>
+  <tbody>
+    <tr><td class="center">1</td><td class="item-name">2040 V-slot 프로파일 500mm</td><td class="spec">X축 베이스</td><td class="center">2</td><td class="num">16,000</td></tr>
+    <tr><td class="center">2</td><td class="item-name">2040 V-slot 프로파일 400mm</td><td class="spec">Y축</td><td class="center">2</td><td class="num">12,000</td></tr>
+    <tr><td class="center">3</td><td class="item-name">2040 V-slot 프로파일 200mm</td><td class="spec">Z축</td><td class="center">1</td><td class="num">5,000</td></tr>
+    <tr><td class="center">4</td><td class="item-name">MGN12H 리니어레일 300mm</td><td class="spec">X축, 블록 포함</td><td class="center">2</td><td class="num">30,000</td></tr>
+    <tr><td class="center">5</td><td class="item-name">MGN12H 리니어레일 200mm</td><td class="spec">Y축, 블록 포함</td><td class="center">2</td><td class="num">24,000</td></tr>
+    <tr><td class="center">6</td><td class="item-name">MGN9H 리니어레일 100mm</td><td class="spec">Z축, 경량</td><td class="center">1</td><td class="num">10,000</td></tr>
+    <tr><td class="center">7</td><td class="item-name">T8 리드스크류 300mm</td><td class="spec">2mm 피치, X축</td><td class="center">1</td><td class="num">8,000</td></tr>
+    <tr><td class="center">8</td><td class="item-name">T8 리드스크류 200mm</td><td class="spec">2mm 피치, Y축</td><td class="center">1</td><td class="num">7,000</td></tr>
+    <tr><td class="center">9</td><td class="item-name">T8 리드스크류 80mm</td><td class="spec">1mm 피치, Z축 (미세 제어)</td><td class="center">1</td><td class="num">6,000</td></tr>
+    <tr><td class="center">10</td><td class="item-name">알루미늄 베이스</td><td class="spec">300&times;400&times;10mm, 머신 베드</td><td class="center">1</td><td class="num">35,000</td></tr>
+    <tr><td class="center">11</td><td class="item-name">갠트리/캐리지 플레이트</td><td class="spec">6~8mm 알루미늄, 3매</td><td class="center">3</td><td class="num">40,000</td></tr>
+    <tr><td class="center">12</td><td class="item-name">커플링 5&times;8 + 기타</td><td class="spec">모터-스크류 연결, 볼트류</td><td class="center">lot</td><td class="num">20,000</td></tr>
+  </tbody>
+</table>
+
+<!-- ═══════════════════════════════════════════
+     B. 전자부
+     ═══════════════════════════════════════════ -->
+<div class="cat-header">
+  <h3><span class="cat-id">B</span> 전자부 (모터 + 컨트롤러 + 전원)</h3>
+  <span class="cat-sub">&#8361;262,000</span>
+</div>
+<table class="bom-table">
+  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">가격 (&#8361;)</th></tr></thead>
+  <tbody>
+    <tr><td class="center">13</td><td class="item-name">NEMA17 스테퍼 0.4Nm</td><td class="spec">XY축, 42mm</td><td class="center">2</td><td class="num">20,000</td></tr>
+    <tr><td class="center">14</td><td class="item-name">NEMA17 스테퍼 0.2Nm</td><td class="spec">Z축, 경량 고속</td><td class="center">1</td><td class="num">9,000</td></tr>
+    <tr><td class="center">15</td><td class="item-name">PCB 스핀들 200W ER11</td><td class="spec">10,000~30,000 RPM, 브러시리스</td><td class="center">1</td><td class="num">80,000</td></tr>
+    <tr><td class="center">16</td><td class="item-name">스핀들 속도 컨트롤러</td><td class="spec">PWM 제어, RPM 조절</td><td class="center">1</td><td class="num">25,000</td></tr>
+    <tr><td class="center">17</td><td class="item-name">GRBL CNC 보드 (MKS DLC32)</td><td class="spec">3축, ESP32 기반</td><td class="center">1</td><td class="num">35,000</td></tr>
+    <tr><td class="center">18</td><td class="item-name">TMC2209 드라이버</td><td class="spec">저소음, 1/256 마이크로스텝 가능</td><td class="center">3</td><td class="num">18,000</td></tr>
+    <tr><td class="center">19</td><td class="item-name">24V 10A PSU</td><td class="spec">메인 전원, 스위칭</td><td class="center">1</td><td class="num">20,000</td></tr>
+    <tr><td class="center">20</td><td class="item-name">리미트 스위치</td><td class="spec">마이크로 스위치, XYZ 양단</td><td class="center">6</td><td class="num">6,000</td></tr>
+    <tr><td class="center">21</td><td class="item-name">비상정지 + 배선</td><td class="spec">E-Stop 버튼 + 배선 일체</td><td class="center">lot</td><td class="num">24,000</td></tr>
+  </tbody>
+</table>
+
+<!-- ═══════════════════════════════════════════
+     C. 워크홀딩 + 정렬
+     ═══════════════════════════════════════════ -->
+<div class="cat-header">
+  <h3><span class="cat-id">C</span> 워크홀딩 + 정렬</h3>
+  <span class="cat-sub">&#8361;77,000</span>
+</div>
+<table class="bom-table">
+  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">가격 (&#8361;)</th></tr></thead>
+  <tbody>
+    <tr><td class="center">22</td><td class="item-name">희생판 MDF</td><td class="spec">200&times;300mm, 5매</td><td class="center">5</td><td class="num">5,000</td></tr>
+    <tr><td class="center">23</td><td class="item-name">PCB 클램프 바</td><td class="spec">알루미늄 L형, 고정용</td><td class="center">1 set</td><td class="num">8,000</td></tr>
+    <tr><td class="center">24</td><td class="item-name">정밀 다웰핀 1.0mm</td><td class="spec">PCB 위치결정, 반복 정밀도</td><td class="center">lot</td><td class="num">4,000</td></tr>
+    <tr><td class="center">25</td><td class="item-name">프레셔 풋 (스프링식)</td><td class="spec">2~4N, PCB 들림/버 방지</td><td class="center">1</td><td class="num">35,000</td></tr>
+    <tr><td class="center">26</td><td class="item-name">USB 현미경 카메라</td><td class="spec">5MP, 정렬 확인용</td><td class="center">1</td><td class="num">25,000</td></tr>
+  </tbody>
+</table>
+
+<!-- ═══════════════════════════════════════════
+     D. 드릴 비트
+     ═══════════════════════════════════════════ -->
+<div class="cat-header">
+  <h3><span class="cat-id">D</span> 드릴 비트 + 콜렛</h3>
+  <span class="cat-sub">&#8361;77,000</span>
+</div>
+<table class="bom-table">
+  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">가격 (&#8361;)</th></tr></thead>
+  <tbody>
+    <tr><td class="center">27</td><td class="item-name">&empty;0.6mm 카바이드 드릴</td><td class="spec">비아 홀, 30,000 RPM</td><td class="center">10</td><td class="num">15,000</td></tr>
+    <tr><td class="center">28</td><td class="item-name">&empty;0.8mm 카바이드 드릴</td><td class="spec">IC 핀, 29,842 RPM</td><td class="center">10</td><td class="num">12,000</td></tr>
+    <tr><td class="center">29</td><td class="item-name">&empty;1.0mm 카바이드 드릴</td><td class="spec">표준 부품, 23,873 RPM</td><td class="center">10</td><td class="num">10,000</td></tr>
+    <tr><td class="center">30</td><td class="item-name">&empty;1.2mm 카바이드 드릴</td><td class="spec">헤더 핀, 19,894 RPM</td><td class="center">5</td><td class="num">7,000</td></tr>
+    <tr><td class="center">31</td><td class="item-name">&empty;1.5mm 카바이드 드릴</td><td class="spec">대형 부품, 15,915 RPM</td><td class="center">5</td><td class="num">7,000</td></tr>
+    <tr><td class="center">32</td><td class="item-name">&empty;2.0mm 카바이드 드릴</td><td class="spec">마운트 홀, 11,937 RPM</td><td class="center">5</td><td class="num">6,000</td></tr>
+    <tr><td class="center">33</td><td class="item-name">&empty;3.175mm (1/8&quot;) 카바이드 드릴</td><td class="spec">보드 고정홀, 7,519 RPM</td><td class="center">3</td><td class="num">5,000</td></tr>
+    <tr><td class="center">34</td><td class="item-name">ER11 콜렛 세트</td><td class="spec">스핀들 장착용</td><td class="center">1</td><td class="num">15,000</td></tr>
+  </tbody>
+</table>
+
+<!-- TOTAL -->
+<div class="total-bar">
+  <div>
+    <h3>PCB-D300 총 부품 원가</h3>
+    <p style="color:var(--text-secondary); font-size:0.9rem;">4개 카테고리 &middot; 34개 항목</p>
+  </div>
+  <div style="text-align:right;">
+    <div class="total-num">&#8361;629,000</div>
+    <div class="total-usd">~$460 USD</div>
+  </div>
+</div>
+
+</div><!-- /container data-locked -->
+
+<div class="footer">
+  <p style="margin-bottom:8px;"><a href="/pcb-drill.html">&larr; PCB-D300 설계서</a> &nbsp;&middot;&nbsp; <a href="/cnc-milling-bom.html">CNC-M200 Parts List &rarr;</a></p>
+  <p>&copy; 2026 SY-BAEK Engineering</p>
+</div>
+
+<script>
+function unlock(){var p=document.getElementById('lock-pw');if(p.value==='seung'){document.querySelectorAll('[data-locked]').forEach(function(el){el.style.display='';});document.getElementById('lock-gate').style.display='none';}else{document.getElementById('lock-err').style.display='block';p.value='';p.focus();}}
+document.getElementById('lock-pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+</script>
+</body>
+</html>
