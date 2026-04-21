@@ -123,6 +123,13 @@ strong { color: var(--text-heading); font-weight: 700; }
 .footer { padding: 60px 24px 40px; text-align: center; color: var(--text-secondary); font-size: 0.85rem; }
 .footer a { color: var(--accent-blue); }
 .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-light), transparent); margin: 60px 0; }
+.step-num { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-size:0.8rem; font-weight:800; margin-bottom:8px; }
+.cad-dl { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin:24px 0; }
+.cad-dl a { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; display:flex; gap:12px; align-items:center; transition:all var(--transition); text-decoration:none; color:inherit; }
+.cad-dl a:hover { border-color:var(--accent-orange); background:var(--bg-card-hover); text-decoration:none; }
+.cad-dl .ci { width:36px; height:36px; border-radius:8px; background:rgba(240,136,62,0.12); color:var(--accent-orange); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:800; flex-shrink:0; }
+.cad-dl .cn { font-size:0.85rem; font-weight:700; color:var(--text-heading); }
+.cad-dl .cs { font-size:0.75rem; color:var(--text-secondary); }
 @media (max-width: 768px) {
   h1 { font-size: 2rem; }
   h2 { font-size: 1.5rem; }
@@ -179,6 +186,8 @@ strong { color: var(--text-heading); font-weight: 700; }
       <li><a href="#p2-excellon">Excellon 드릴 파일 파서</a></li>
       <li><a href="#p2-software">자동 드릴링 소프트웨어</a></li>
       <li><a href="#p2-hardware">하드웨어 설계</a></li>
+      <li><a href="#p2-assembly">조립 순서</a></li>
+      <li><a href="#p2-procurement">부품 구매 + 3D CAD</a></li>
       <li><a href="#p2-bom">BOM + 원가</a></li>
       <li><a href="#budget">예산 총괄</a></li>
       <li><a href="#roadmap">개발 로드맵</a></li>
@@ -349,6 +358,110 @@ G-code lines: 312</div>
     |                                      |
     |          Sacrificial MDF              |
     └──────────────────────────────────────┘</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- P2 - ASSEMBLY -->
+    <div id="p2-assembly">
+      <span class="section-label-orange">ASSEMBLY GUIDE</span>
+      <h3 style="margin-bottom:12px;">조립 순서 (9단계)</h3>
+      <p class="section-desc">갠트리 구조 PCB 드릴링 머신. 핵심은 Z축 정밀도 &mdash; 1mm 피치 리드스크류 필수.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="step-num" style="background:rgba(126,231,135,0.15);color:var(--accent-green);">1</div>
+          <h3>베이스 + X축 빔</h3>
+          <p>알루미늄 베이스(400&times;500mm) 위에 2040 V-slot X축 빔 2개를 전면/후면에 고정. 수평 확인.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">알루미늄 베이스, 2040 500mm &times;2</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(126,231,135,0.15);color:var(--accent-green);">2</div>
+          <h3>X축 리니어 레일</h3>
+          <p>X축 빔 위에 MGN12H 300mm 레일 2개 설치. 블록 장착. T8 리드스크류 X축 설치.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MGN12H 300mm &times;2, T8 300mm</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(126,231,135,0.15);color:var(--accent-green);">3</div>
+          <h3>갠트리 조립</h3>
+          <p>사이드 플레이트 2장으로 X 블록과 Y축 빔(2040 400mm) 연결. 갠트리 브리지 형성.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">갠트리 플레이트 &times;2, 2040 400mm</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">4</div>
+          <h3>Y축 + Z축 리니어</h3>
+          <p>갠트리 빔에 MGN12H Y축 레일 &rarr; Z축 빔(200mm) 수직 &rarr; MGN9H Z축 레일 + 블록.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MGN12H 200mm, MGN9H 100mm</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">5</div>
+          <h3>리드스크류 + 커플링</h3>
+          <p>Y/Z축 T8 리드스크류 설치. 커플링 5&times;8 모터축 연결. 백래시 너트 장착.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">T8 200mm, T8 80mm (1mm피치), 커플링 &times;3</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">6</div>
+          <h3>모터 장착</h3>
+          <p>NEMA17 XY축(0.4Nm) + Z축(0.2Nm 경량) 장착. 커플링 체결, 축 정렬 확인.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">NEMA17 &times;3, 커플링 5&times;8 &times;3</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(240,136,62,0.15);color:var(--accent-orange);">7</div>
+          <h3>스핀들 설치</h3>
+          <p>Z축 캐리지에 PCB 스핀들 200W 클램프 고정. 프레셔 풋 장착. ER11 콜렛으로 드릴비트 체결.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">스핀들 200W, 프레셔 풋, ER11</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(121,192,255,0.15);color:var(--accent-cyan);">8</div>
+          <h3>전자부 배선</h3>
+          <p>MKS DLC32 + TMC2209 &times;3. 24V PSU 연결. 리미트 스위치 6개 + 비상정지. 스핀들 컨트롤러.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MKS DLC32, TMC2209&times;3, 24V PSU</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(227,179,65,0.15);color:var(--accent-yellow);">9</div>
+          <h3>워크홀딩 + 테스트</h3>
+          <p>MDF 희생판 &rarr; PCB 클램프 바 &rarr; 다웰핀 &rarr; USB 현미경 정렬 &rarr; 테스트 드릴링.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MDF, 클램프, 다웰핀, USB 현미경</p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>핵심:</strong> Z축 T8 리드스크류는 <strong>1mm 피치</strong> 필수 (2mm 피치보다 정밀). 프레셔 풋(2~4N 스프링)은 PCB 들림/버 방지 필수. 드릴비트는 카바이드(초경) 전용 &mdash; HSS 불가.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- P2 - PROCUREMENT -->
+    <div id="p2-procurement">
+      <span class="section-label-green">PROCUREMENT + 3D CAD</span>
+      <h3 style="margin-bottom:12px;">부품 구매 + 3D CAD</h3>
+      <p class="section-desc">34개 부품 구매처 + 3D CAD 다운로드 링크. <a href="/pcb-drill-purchase.html">상세 구매 가이드 &rarr;</a></p>
+
+      <h4 style="margin:24px 0 16px; color:var(--accent-green);">카테고리별 구매처 요약</h4>
+      <table class="data-table">
+        <thead><tr><th>카테고리</th><th>주요 부품</th><th class="center">수량</th><th>1차 구매처</th><th>3D CAD</th></tr></thead>
+        <tbody>
+          <tr><td class="green">A. 기구부</td><td>2040 V-slot &times;5, MGN12H &times;4, MGN9H &times;1, T8 스크류 &times;3, 알루미늄 베이스, 플레이트, 커플링</td><td class="center">12종</td><td><a href="https://www.aliexpress.com/w/wholesale-2040-V-slot-aluminum-extrusion.html" target="_blank">AliExpress</a> / 오픈빌드코리아</td><td><a href="https://grabcad.com/library?q=MGN12H" target="_blank">GrabCAD</a></td></tr>
+          <tr><td class="green">B. 전자부</td><td>NEMA17 &times;3, PCB 스핀들 200W + 컨트롤러, MKS DLC32 + TMC2209 &times;3, 24V PSU, 리미트, E-Stop</td><td class="center">9종</td><td><a href="https://www.aliexpress.com/w/wholesale-MKS-DLC32-GRBL-CNC-board-ESP32.html" target="_blank">AliExpress</a> (Makerbase) / <a href="https://www.devicemart.co.kr/" target="_blank">디바이스마트</a></td><td><a href="https://raw.githubusercontent.com/Robolink-projects/nema17-shinano-kenshi-STP-42E2131-solidworks-design/main/Part8.STEP" target="_blank">NEMA17 STEP</a></td></tr>
+          <tr><td class="green">C. 워크홀딩</td><td>희생판 MDF &times;5, PCB 클램프, 다웰핀 1.0mm, 프레셔 풋(2~4N), USB 현미경</td><td class="center">5종</td><td><a href="https://www.aliexpress.com/w/wholesale-PCB-drilling-pressure-foot-spring.html" target="_blank">AliExpress</a> / 쿠팡 / 미스미</td><td><a href="https://grabcad.com/library?q=pressure+foot+PCB+drill" target="_blank">GrabCAD</a></td></tr>
+          <tr><td class="green">D. 드릴비트</td><td>카바이드 &empty;0.6~3.175mm 7종 48본, ER11 콜렛 세트</td><td class="center">8종</td><td><a href="https://www.aliexpress.com/w/wholesale-carbide-PCB-drill-bit-set.html" target="_blank">AliExpress</a> (혼합 세트)</td><td><a href="https://grabcad.com/library?q=ER11+collet" target="_blank">GrabCAD</a></td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="margin:32px 0 16px; color:var(--accent-orange);">3D CAD Direct Downloads</h4>
+      <div class="cad-dl">
+        <a href="https://raw.githubusercontent.com/Robolink-projects/nema17-shinano-kenshi-STP-42E2131-solidworks-design/main/Part8.STEP" target="_blank"><div class="ci">STEP</div><div><div class="cn">NEMA17 42mm Stepper</div><div class="cs">GitHub &mdash; 155KB STEP Direct DL</div></div></a>
+        <a href="https://grabcad.com/library?q=MGN12H" target="_blank"><div class="ci">STEP</div><div><div class="cn">MGN12H 리니어 레일+블록</div><div class="cs">GrabCAD &mdash; STEP (무료 계정)</div></div></a>
+        <a href="https://grabcad.com/library?q=MGN9H" target="_blank"><div class="ci">STEP</div><div><div class="cn">MGN9H 미니 레일</div><div class="cs">GrabCAD &mdash; STEP (무료 계정)</div></div></a>
+        <a href="https://grabcad.com/library?q=T8+lead+screw" target="_blank"><div class="ci">STEP</div><div><div class="cn">T8 리드스크류</div><div class="cs">GrabCAD &mdash; STEP (무료 계정)</div></div></a>
+        <a href="https://grabcad.com/library?q=2040+V-slot+extrusion" target="_blank"><div class="ci">STEP</div><div><div class="cn">2040 V-slot 프로파일</div><div class="cs">GrabCAD &mdash; STEP (무료 계정)</div></div></a>
+        <a href="https://grabcad.com/library?q=TMC2209" target="_blank"><div class="ci">STEP</div><div><div class="cn">TMC2209 드라이버</div><div class="cs">GrabCAD &mdash; STEP (무료 계정)</div></div></a>
+      </div>
+
+      <div class="note-box">
+        <strong>구매 전략:</strong> AliExpress 80%+. 스핀들+속도컨트롤러 세트 구매 필수 (호환성). MGN12H 레일+블록 세트 구매. 카바이드 드릴비트 0.6~3.175mm 혼합 세트. MKS DLC32 + TMC2209는 Makerbase 공식 스토어. 국내: 디바이스마트(PSU/드라이버), 쿠팡(MDF/소모품), 미스미(다웰핀).
+      </div>
     </div>
 
     <div class="divider"></div>
